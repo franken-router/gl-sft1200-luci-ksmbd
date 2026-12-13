@@ -26,3 +26,9 @@ To allow **General Settings** to dynamically update your `smb.conf`, ensure your
     server string = |DESCRIPTION|
     workgroup = |WORKGROUP|
 ```
+
+## Uninstall / Revert
+To completely remove the custom `ksmbd` UI, clean up `ucitrack`, and restore the original `luci-app-samba` interface (without deleting your `/etc/config/ksmbd` shares or users), run:
+```sh
+wget -O -https://raw.githubusercontent.com/franken-router/gl-sft1200-luci-ksmbd/main/uninstall.sh | sh
+```
