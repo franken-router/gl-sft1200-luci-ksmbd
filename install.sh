@@ -124,8 +124,18 @@ dm.rmempty = true
 dm.size = 4
 
 function m.on_after_commit(self)
+	luci.sys.call("[ -f /etc/ksmbd/ksmbdpwd.db.bak ] || cp /etc/ksmbd/ksmbdpwd.db /etc/ksmbd/ksmbdpwd.db.bak 2>/dev/null; rm -f /etc/ksmbd/ksmbdpwd.db")
+	local uci = luci.model.uci.cursor()
+	uci:foreach("ksmbd", "user", function(s)
+		if s.name and #s.name > 0 then
+			local u = s.name:gsub('"', '\\"')
+			local p = (s.password or ""):gsub('"', '\\"')
+			luci.sys.call('ksmbd.adduser -i /etc/ksmbd/ksmbdpwd.db -a "' .. u .. '" -p "' .. p .. '" >/dev/null 2>&1')
+		end
+	end)
 	luci.sys.call("/etc/init.d/ksmbd restart >/dev/null 2>&1")
 end
+
 
 return m
 EOF
