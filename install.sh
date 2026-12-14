@@ -140,6 +140,12 @@ end
 return m
 EOF
 
+# Stop and disable legacy samba daemon so it cannot hijack port 445 on boot
+if [ -f /etc/init.d/samba ]; then
+    /etc/init.d/samba stop >/dev/null 2>&1 || true
+    /etc/init.d/samba disable >/dev/null 2>&1 || true
+fi
+
 # Rename menu item to ksmbd
 sed -i 's/_("Network Shares")/_("ksmbd")/g; s/_("Samba")/_("ksmbd")/g' /usr/lib/lua/luci/controller/samba.lua
 
