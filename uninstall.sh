@@ -25,6 +25,9 @@ fi
 # Remove the ksmbd section from /etc/config/ucitrack
 uci -q delete ucitrack.@ksmbd[-1] && uci commit ucitrack || true
 
+# Restore executable flag on legacy samba init script
+[ -f /etc/init.d/samba ] && chmod +x /etc/init.d/samba
+
 # Clear LuCI cache
 rm -rf /tmp/luci-*
 
