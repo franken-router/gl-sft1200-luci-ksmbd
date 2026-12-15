@@ -144,6 +144,8 @@ EOF
 if [ -f /etc/init.d/samba ]; then
     /etc/init.d/samba stop >/dev/null 2>&1 || true
     /etc/init.d/samba disable >/dev/null 2>&1 || true
+#remove execute flag so hotplug doesn't restart samba
+	chmod -x /etc/init.d/samba
 fi
 
 # Rename menu item to ksmbd
